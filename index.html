@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saqib Sangi — Teacher & Developer | Hire Me</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f7f6f3;--surface:#fff;--border:#e4e2dc;
+  --ink:#1a1814;--muted:#7a7670;
+  --accent:#1a3a6c;--accent2:#c8923a;
+  --abg:rgba(26,58,108,.07);
+  --sh:0 2px 18px rgba(26,24,20,.08);
+  --sh2:0 12px 48px rgba(26,24,20,.16);
+  --r:12px;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;font-family:inherit;}
+
+/* ── PAGES ── */
+.page{display:none;}
+.page.active{display:block;animation:pgIn .36s cubic-bezier(.4,0,.2,1);}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── NAVBAR ── */
+#navbar{position:sticky;top:0;z-index:500;background:rgba(247,246,243,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:box-shadow .3s;}
+#navbar.scrolled{box-shadow:var(--sh);}
+.nav-inner{max-width:1020px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;cursor:pointer;letter-spacing:-.01em;user-select:none;}
+.nav-logo em{color:var(--accent);font-style:normal;}
+.nav-links{display:flex;gap:2px;}
+.nbtn{position:relative;background:none;border:none;font-size:12.5px;font-weight:500;color:var(--muted);padding:7px 11px;border-radius:7px;transition:background .18s,color .18s;letter-spacing:.01em;}
+.nbtn:hover{background:var(--abg);color:var(--accent);}
+.nbtn.active{background:var(--accent);color:#fff;}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:5px;}
+.hbg span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s;}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mob-nav{display:none;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--border);}
+.mob-nav.open{display:flex;}
+.mnb{padding:14px 22px;font-size:14px;font-weight:500;border:none;border-bottom:1px solid var(--border);background:none;color:var(--ink);text-align:left;width:100%;transition:background .15s,color .15s;}
+.mnb:hover,.mnb.active{background:var(--abg);color:var(--accent);}
+
+/* ── OVERLAY / MODAL ── */
+.overlay{display:none;position:fixed;inset:0;z-index:900;background:rgba(10,10,15,.55);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:16px;}
+.overlay.open{display:flex;animation:ovIn .22s ease;}
+@keyframes ovIn{from{opacity:0;}to{opacity:1;}}
+.modal{background:var(--surface);border-radius:18px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;box-shadow:var(--sh2);position:relative;animation:mdIn .28s cubic-bezier(.34,1.56,.64,1);}
+@keyframes mdIn{from{opacity:0;transform:translateY(30px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+.mc{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--border);font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:2;}
+.mc:hover{background:var(--border);}
+.mhd{padding:24px 24px 0;}
+.mthumb{height:100px;border-radius:12px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;}
+.t-blue{background:linear-gradient(135deg,#d4e4f7,#a8c8ef);}
+.t-green{background:linear-gradient(135deg,#d4edda,#a8d8b9);}
+.t-orange{background:linear-gradient(135deg,#fde8cc,#f5c98a);}
+.t-rose{background:linear-gradient(135deg,#fde8ee,#f5a8b8);}
+.t-slate{background:linear-gradient(135deg,#e2e8f0,#b2bfcf);}
+.t-purple{background:linear-gradient(135deg,#ede8fd,#c8a8f5);}
+.t-gold{background:linear-gradient(135deg,#fef9e7,#f5d98a);}
+.t-teal{background:linear-gradient(135deg,#e0f5f5,#a0dada);}
+.t-navy{background:linear-gradient(135deg,#d4dff7,#9db4e8);}
+.mbdgs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.mbg{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--abg);padding:3px 8px;border-radius:4px;}
+.mttl{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:6px;}
+.mbd{padding:0 24px 24px;}
+.mdesc{font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:16px;}
+.msub{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.flist{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.fi{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;}
+.fdot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:7px;}
+.mprice{background:var(--abg);border:1px solid rgba(26,58,108,.18);border-radius:10px;padding:13px 16px;font-size:13.5px;font-weight:600;color:var(--accent);margin-bottom:14px;}
+.mcta{width:100%;padding:13px;font-size:14px;font-weight:600;background:var(--accent);color:#fff;border:none;border-radius:9px;transition:background .2s,transform .15s;display:flex;align-items:center;justify-content:center;gap:7px;}
+.mcta:hover{background:#0f2550;transform:translateY(-1px);}
+.sk-bar-modal{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:14px;}
+.sk-fill-modal{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px;}
+.pgw{max-width:1020px;margin:0 auto;padding:52px 20px 64px;}
+.sechd{display:flex;align-items:baseline;gap:12px;margin-bottom:36px;}
+.secn{font-size:11px;font-weight:600;color:var(--accent2);letter-spacing:.1em;}
+.sect{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:700;letter-spacing:-.01em;}
+
+/* ── BUTTONS ── */
+.btn-b{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;padding:11px 22px;border-radius:8px;font-size:13.5px;font-weight:600;border:none;transition:background .2s,transform .15s;}
+.btn-b:hover{background:#0f2550;transform:translateY(-1px);}
+.btn-o{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--ink);padding:11px 22px;border-radius:8px;font-size:13.5px;font-weight:600;border:1.5px solid var(--border);transition:border-color .2s,transform .15s;}
+.btn-o:hover{border-color:var(--ink);transform:translateY(-1px);}
+
+/* ── HOME: HERO ── */
+.hero-sec{padding:64px 0 52px;border-bottom:1px solid var(--border);}
+.hero-grid{display:grid;grid-template-columns:1fr 170px;gap:40px;align-items:center;}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:var(--abg);color:var(--accent);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:999px;border:1px solid rgba(26,58,108,.2);margin-bottom:18px;}
+.bdot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+.hname{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5.5vw,3.5rem);font-weight:900;line-height:1.06;letter-spacing:-.025em;margin-bottom:10px;}
+.hname .bl{color:var(--accent);}
+.hrole{font-size:15px;color:var(--muted);font-weight:500;margin-bottom:8px;}
+.hdesc{font-size:14.5px;color:var(--muted);line-height:1.8;max-width:440px;margin-bottom:26px;}
+.hbtns{display:flex;gap:11px;flex-wrap:wrap;}
+.avatar{width:155px;height:155px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:#fff;box-shadow:0 6px 30px rgba(26,58,108,.32);position:relative;flex-shrink:0;}
+.avatar::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px dashed rgba(26,58,108,.22);animation:spin 18s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* stats */
+.stats-bar{padding:26px 0;border-bottom:1px solid var(--border);}
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);}
+.sbox{text-align:center;padding:8px 0;border-right:1px solid var(--border);}
+.sbox:last-child{border-right:none;}
+.snum{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--accent);line-height:1;margin-bottom:4px;}
+.slbl{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.03em;}
+
+/* quick links */
+.ql-sec{padding:44px 0;}
+.ql-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.ql-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px 20px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;}
+.ql-card:hover{border-color:var(--accent);box-shadow:var(--sh);transform:translateY(-3px);}
+.ql-ico{font-size:28px;}
+.ql-ttl{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;}
+.ql-dsc{font-size:13px;color:var(--muted);line-height:1.6;}
+.ql-arr{font-size:12.5px;color:var(--accent);font-weight:600;margin-top:auto;}
+
+/* ── ABOUT PAGE ── */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:start;}
+.atext p{font-size:14.5px;color:var(--muted);line-height:1.8;margin-bottom:14px;}
+.icard{display:flex;align-items:center;gap:13px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 15px;margin-bottom:9px;transition:border-color .2s;}
+.icard:hover{border-color:var(--accent);}
+.iico{font-size:15px;width:22px;text-align:center;flex-shrink:0;}
+.ikey{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-bottom:1px;}
+.ival{font-size:13.5px;color:var(--ink);font-weight:600;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;background:var(--surface);border:1px solid var(--border);padding:5px 13px;border-radius:999px;transition:border-color .2s,color .2s;}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ── SKILLS PAGE ── */
+.sk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.sk-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;}
+.sk-card:hover{border-color:var(--accent);box-shadow:var(--sh);transform:translateY(-2px);}
+.sk-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.sk-nm{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px;}
+.sk-ico{font-size:17px;}
+.sk-pct{font-size:12px;font-weight:700;color:var(--accent);}
+.sk-bar{height:5px;background:var(--border);border-radius:999px;overflow:hidden;}
+.sk-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.sk-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.stag{font-size:10.5px;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:2px 8px;border-radius:999px;}
+.sk-hint{font-size:12px;color:var(--accent);font-weight:600;margin-top:10px;}
+
+/* soft skills */
+.soft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;}
+.soft-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;transition:border-color .2s,transform .2s;}
+.soft-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.soft-ico{font-size:24px;margin-bottom:8px;}
+.soft-nm{font-size:13px;font-weight:600;}
+.soft-lv{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* ── SUBJECTS / TEACHING PAGE ── */
+.subj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.subj-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;}
+.subj-card:hover{border-color:var(--accent);box-shadow:var(--sh);transform:translateY(-2px);}
+.subj-ico{font-size:30px;margin-bottom:12px;}
+.subj-ttl{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:8px;}
+.subj-desc{font-size:13px;color:var(--muted);line-height:1.7;}
+.subj-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;}
+.xtag{font-size:10.5px;font-weight:600;color:var(--accent);background:var(--abg);padding:3px 9px;border-radius:4px;}
+.subj-more{font-size:12px;color:var(--accent);font-weight:600;margin-top:10px;}
+
+/* ── EXPERIENCE PAGE ── */
+.exp-timeline{display:flex;flex-direction:column;gap:0;position:relative;margin-bottom:40px;}
+.exp-timeline::before{content:'';position:absolute;left:21px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2));}
+.exp-item{display:flex;gap:22px;padding-bottom:30px;}
+.exp-dot{width:44px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.edot{width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--accent);z-index:1;margin-top:4px;}
+.exp-body{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;transition:border-color .2s,transform .2s;}
+.exp-body:hover{border-color:var(--accent);transform:translateX(4px);}
+.exp-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+.exp-role{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;}
+.exp-badge{font-size:10.5px;font-weight:600;color:var(--accent);background:var(--abg);padding:3px 10px;border-radius:999px;white-space:nowrap;}
+.exp-place{font-size:13px;color:var(--muted);margin-bottom:10px;}
+.exp-list{display:flex;flex-direction:column;gap:6px;}
+.exp-li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--muted);}
+.eli-dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);flex-shrink:0;margin-top:7px;}
+
+/* education */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;transition:border-color .2s,transform .2s;}
+.edu-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+.edu-ico{font-size:24px;margin-bottom:10px;}
+.edu-deg{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;margin-bottom:5px;}
+.edu-inst{font-size:13px;color:var(--muted);margin-bottom:5px;}
+.edu-yr{font-size:11.5px;font-weight:600;color:var(--accent2);}
+.edu-status{display:inline-block;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;margin-top:8px;}
+.status-done{background:#e5f5ec;color:var(--accent);}
+.status-current{background:#fff3e0;color:#b86a00;}
+
+/* ── AVAILABILITY PAGE ── */
+.avail-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+.avail-cards{display:flex;flex-direction:column;gap:10px;}
+.avail-row{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;transition:border-color .2s;}
+.avail-row:hover{border-color:var(--accent);}
+.avail-day{font-weight:600;font-size:14px;}
+.avail-time{font-size:13px;color:var(--muted);}
+.avail-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.ad-green{background:#22c55e;}
+.ad-yellow{background:#f59e0b;}
+.ad-orange{background:#f97316;}
+.avail-info{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;}
+.avail-info h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:14px;}
+.ainfo-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.ainfo-row:last-child{border-bottom:none;}
+.ainfo-ico{font-size:18px;width:26px;text-align:center;}
+.ainfo-key{font-size:11.5px;color:var(--muted);margin-bottom:2px;}
+.ainfo-val{font-size:13.5px;font-weight:600;}
+.hire-banner{background:linear-gradient(135deg,var(--accent),#2a5ab5);border-radius:var(--r);padding:26px;color:#fff;text-align:center;margin-top:20px;}
+.hire-banner h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;}
+.hire-banner p{font-size:13px;opacity:.85;margin-bottom:16px;}
+.hire-banner .wbtn{background:#fff;color:var(--accent);padding:10px 20px;border-radius:8px;font-size:13.5px;font-weight:700;border:none;transition:transform .15s,opacity .2s;display:inline-flex;align-items:center;gap:7px;}
+.hire-banner .wbtn:hover{transform:translateY(-1px);opacity:.92;}
+
+/* ── CONTACT PAGE ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;}
+.contact-intro{font-size:14.5px;color:var(--muted);line-height:1.8;margin-bottom:22px;}
+.clinks{display:flex;flex-direction:column;gap:11px;margin-bottom:18px;}
+.clink{display:flex;align-items:center;gap:14px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:14px 16px;transition:border-color .2s,transform .15s,box-shadow .2s;text-decoration:none;color:inherit;}
+.clink:hover{border-color:var(--accent);transform:translateX(4px);box-shadow:var(--sh);}
+.cl-ico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.cl-b{background:#dce8f8;}.cl-o{background:#fef3e2;}.cl-k{background:#f0eeea;}.cl-g{background:#e5f5ec;}
+.cl-key{font-size:10px;color:var(--muted);font-weight:500;margin-bottom:1px;letter-spacing:.04em;text-transform:uppercase;}
+.cl-val{font-size:13.5px;color:var(--ink);font-weight:700;}
+/* form */
+.cform{display:flex;flex-direction:column;gap:13px;}
+.cf-g{display:flex;flex-direction:column;gap:5px;}
+.cf-g label{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;}
+.cf-g input,.cf-g textarea,.cf-g select{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;appearance:none;}
+.cf-g input:focus,.cf-g textarea:focus,.cf-g select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,58,108,.08);}
+.cf-g textarea{height:95px;resize:vertical;}
+.cf-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:13px;font-size:14px;font-weight:600;transition:background .2s,transform .15s;display:flex;align-items:center;justify-content:center;gap:7px;}
+.cf-btn:hover{background:#0f2550;transform:translateY(-1px);}
+.form-ok{display:none;background:#e8eef8;border:1px solid #b0c4e8;border-radius:8px;padding:12px 16px;font-size:13.5px;color:var(--accent);font-weight:600;text-align:center;}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:26px 0;}
+.foot-inner{max-width:1020px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.foot-brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;}
+.foot-brand em{color:var(--accent);font-style:normal;}
+.foot-copy{font-size:12px;color:var(--muted);}
+.foot-top{font-size:12.5px;color:var(--accent);font-weight:600;cursor:pointer;}
+.foot-top:hover{text-decoration:underline;}
+
+/* back to top */
+#btt{position:fixed;bottom:22px;right:22px;z-index:300;width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(26,58,108,.3);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;}
+#btt.show{opacity:1;pointer-events:auto;}
+#btt:hover{transform:translateY(-2px);}
+
+/* hint text */
+.hint{font-size:13.5px;color:var(--muted);margin-bottom:24px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:740px){
+  .nav-links{display:none;}.hbg{display:flex;}
+  .hero-grid{grid-template-columns:1fr;}.avatar{width:110px;height:110px;font-size:2.4rem;margin:0 auto;}
+  .stats-row{grid-template-columns:repeat(3,1fr);}
+  .sbox:nth-child(3){border-right:none;}
+  .sbox:nth-child(4),.sbox:nth-child(5){border-top:1px solid var(--border);}
+  .about-grid,.sk-grid,.subj-grid,.avail-grid,.contact-grid,.edu-grid,.soft-grid{grid-template-columns:1fr;}
+  .ql-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:440px){.ql-grid{grid-template-columns:1fr;}.stats-row{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <span class="nav-logo" onclick="goPage('home')"><em>S</em>aqib Sangi</span>
+    <div class="nav-links">
+      <button class="nbtn active" data-page="home"       onclick="goPage('home')">Home</button>
+      <button class="nbtn"        data-page="about"      onclick="goPage('about')">About</button>
+      <button class="nbtn"        data-page="skills"     onclick="goPage('skills')">Skills</button>
+      <button class="nbtn"        data-page="subjects"   onclick="goPage('subjects')">Subjects</button>
+      <button class="nbtn"        data-page="experience" onclick="goPage('experience')">Experience</button>
+      <button class="nbtn"        data-page="availability" onclick="goPage('availability')">Availability</button>
+      <button class="nbtn"        data-page="contact"    onclick="goPage('contact')">Hire Me</button>
+    </div>
+    <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mob-nav" id="mob-nav">
+    <button class="mnb active" data-page="home"       onclick="goPage('home');closeMob()">🏠 Home</button>
+    <button class="mnb"        data-page="about"      onclick="goPage('about');closeMob()">👤 About</button>
+    <button class="mnb"        data-page="skills"     onclick="goPage('skills');closeMob()">⚡ Skills</button>
+    <button class="mnb"        data-page="subjects"   onclick="goPage('subjects');closeMob()">📚 Subjects</button>
+    <button class="mnb"        data-page="experience" onclick="goPage('experience');closeMob()">💼 Experience</button>
+    <button class="mnb"        data-page="availability" onclick="goPage('availability');closeMob()">📅 Availability</button>
+    <button class="mnb"        data-page="contact"    onclick="goPage('contact');closeMob()">📩 Hire Me</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero-sec">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hbadge"><span class="bdot"></span>Open to Teaching &amp; Dev Work</div>
+          <h1 class="hname">Saqib<br><span class="bl">Sangi</span></h1>
+          <p class="hrole">Computer Teacher &amp; Web Developer</p>
+          <p class="hdesc">Passionate educator and self-taught developer from Larkana, Sindh. I teach web development, programming, and AI to students — and build real websites for clients.</p>
+          <div class="hbtns">
+            <button class="btn-b" onclick="goPage('contact')">📩 Hire Me Now</button>
+            <button class="btn-o" onclick="goPage('experience')">View Experience</button>
+          </div>
+        </div>
+        <div class="avatar">SS</div>
+      </div>
+    </div>
+  </div>
+  <!-- stats -->
+  <div class="stats-bar">
+    <div class="wrap">
+      <div class="stats-row">
+        <div class="sbox"><div class="snum">1.5</div><div class="slbl">Years Teaching</div></div>
+        <div class="sbox"><div class="snum">11+</div><div class="slbl">Skills</div></div>
+        <div class="sbox"><div class="snum">4</div><div class="slbl">Subjects</div></div>
+        <div class="sbox"><div class="snum">100%</div><div class="slbl">Self-Taught</div></div>
+        <div class="sbox"><div class="snum">Open</div><div class="slbl">To Work</div></div>
+      </div>
+    </div>
+  </div>
+  <!-- quick links -->
+  <div class="ql-sec">
+    <div class="wrap">
+      <div class="sechd"><span class="secn">Explore —</span><h2 class="sect">My Hiring Profile</h2></div>
+      <div class="ql-grid">
+        <div class="ql-card" onclick="goPage('about')"><div class="ql-ico">👤</div><div class="ql-ttl">Personal Info</div><div class="ql-dsc">Full personal details, contact info, languages, hobbies and background.</div><div class="ql-arr">View Profile →</div></div>
+        <div class="ql-card" onclick="goPage('skills')"><div class="ql-ico">⚡</div><div class="ql-ttl">Skills</div><div class="ql-dsc">Technical and soft skills with proficiency levels — click each to see details.</div><div class="ql-arr">See Skills →</div></div>
+        <div class="ql-card" onclick="goPage('subjects')"><div class="ql-ico">📚</div><div class="ql-ttl">Subjects I Teach</div><div class="ql-dsc">Web Dev, Programming, AI & Prompt Engineering, MS Office and more.</div><div class="ql-arr">See Subjects →</div></div>
+        <div class="ql-card" onclick="goPage('experience')"><div class="ql-ico">💼</div><div class="ql-ttl">Experience &amp; Education</div><div class="ql-dsc">1.5 years teaching experience at Dominant Academy + my education history.</div><div class="ql-arr">View Experience →</div></div>
+        <div class="ql-card" onclick="goPage('availability')"><div class="ql-ico">📅</div><div class="ql-ttl">Availability</div><div class="ql-dsc">See which days and times I am available for teaching or development work.</div><div class="ql-arr">Check Schedule →</div></div>
+        <div class="ql-card" onclick="goPage('contact')"><div class="ql-ico">📩</div><div class="ql-ttl">Hire Me</div><div class="ql-dsc">Send me a message via WhatsApp or fill in the form — I reply quickly.</div><div class="ql-arr">Get In Touch →</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="pgw">
+    <div class="sechd"><span class="secn">01 —</span><h2 class="sect">Personal Information</h2></div>
+    <div class="about-grid">
+      <div class="atext">
+        <p>I am <strong>Saqib Sangi</strong>, a dedicated Computer Teacher and self-taught Web Developer based in Larkana, Sindh, Pakistan. At a young age, I have already built real teaching experience and strong technical skills — entirely through self-learning and hands-on practice.</p>
+        <p>I currently teach at <strong>Dominant Academy, Larkana</strong>, where I guide students in web development, programming, AI tools, and MS Office. I bring energy, patience, and creative teaching methods to every class.</p>
+        <p>Alongside teaching, I also build websites and web apps for clients — making me a versatile hire for academies, schools, or businesses who need both a teacher and a developer.</p>
+        <div class="chips">
+          <span class="chip">📖 Reading Articles</span>
+          <span class="chip">🏏 Playing Cricket</span>
+          <span class="chip">💻 Building Websites</span>
+          <span class="chip">🤖 Exploring AI</span>
+        </div>
+      </div>
+      <div>
+        <div class="icard"><div class="iico">👤</div><div><div class="ikey">Full Name</div><div class="ival">Saqib Sangi</div></div></div>
+        <div class="icard"><div class="iico">👨‍👦</div><div><div class="ikey">Father's Name</div><div class="ival">Sohail Ahmed</div></div></div>
+        <div class="icard"><div class="iico">🎂</div><div><div class="ikey">Date of Birth</div><div class="ival">02 June 2009</div></div></div>
+        <div class="icard"><div class="iico">🏛️</div><div><div class="ikey">Caste</div><div class="ival">Sangi</div></div></div>
+        <div class="icard"><div class="iico">💍</div><div><div class="ikey">Marital Status</div><div class="ival">Single</div></div></div>
+        <div class="icard"><div class="iico">☪️</div><div><div class="ikey">Religion</div><div class="ival">Islam</div></div></div>
+        <div class="icard"><div class="iico">🇵🇰</div><div><div class="ikey">Nationality</div><div class="ival">Pakistani</div></div></div>
+        <div class="icard"><div class="iico">📍</div><div><div class="ikey">Address</div><div class="ival">House #55, People's Colony, Larkana</div></div></div>
+        <div class="icard"><div class="iico">📱</div><div><div class="ikey">Phone / WhatsApp</div><div class="ival">+92 310 8358267</div></div></div>
+        <div class="icard"><div class="iico">✉️</div><div><div class="ikey">Email</div><div class="ival">sangisaqibali7@gmail.com</div></div></div>
+        <div class="icard"><div class="iico">🌐</div><div><div class="ikey">Languages</div><div class="ival">English (Good) · Urdu (Good)</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SKILLS PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-skills">
+  <div class="pgw">
+    <div class="sechd"><span class="secn">02 —</span><h2 class="sect">Skills &amp; Proficiency</h2></div>
+    <p class="hint">👆 Click any skill card to see full details and what I use it for.</p>
+    <div class="sk-grid">
+      <div class="sk-card" onclick="openSkill('html')">
+        <div class="sk-top"><div class="sk-nm"><span class="sk-ico">🌐</span>HTML &amp; CSS</div><span class="sk-pct">95%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-w="95"></div></div>
+        <div class="sk-tags"><span class="stag">HTML5</span><span class="stag">CSS3</span><span class="stag">Responsive</span><span class="stag">Flexbox</span></div>
+        <div class="sk-hint">Tap to see details →</div>
+      </div>
+      <div class="sk-card" onclick="openSkill('ai')">
+        <div class="sk-top"><div class="sk-nm"><span class="sk-ico">🤖</span>AI Prompt Engineering</div><span class="sk-pct">90%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-w="90"></div></div>
+        <div class="sk-tags"><span class="stag">ChatGPT</span><span class="stag">Claude</span><span class="stag">Prompting</span></div>
+        <div class="sk-hint">Tap to see details →</div>
+      </div>
+      <div class="sk-card" onclick="openSkill('python')">
+        <div class="sk-top"><div class="sk-nm"><span class="sk-ico">🐍</span>Python</div><span class="sk-pct">80%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-w="80"></div></div>
+        <div class="sk-tags"><span class="stag">OOP</span><span class="stag">Scripting</span><span class="stag">Automation</span></div>
+        <div class="sk-hint">Tap to see details →</div>
+      </div>
+      <div class="sk-card" onclick="openSkill('ms')">
+        <div class="sk-top"><div class="sk-nm"><span class="sk-ico">📊</span>MS Office Suite</div><span class="sk-pct">85%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-w="85"></div></div>
+        <div class="sk-tags"><span class="stag">Word</span><span class="stag">Excel</span><span class="stag">PowerPoint</span></div>
+        <div class="sk-hint">Tap to see details →</div>
+      </div>
+      <div class="sk-card" onclick="openSkill('js')">
+        <div class="sk-top"><div class="sk-nm"><span class="sk-ico">⚡</span>JavaScript</div><span class="sk-pct">75%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-w="75"></div></div>
+        <div class="sk-tags"><span class="stag">DOM</span><span class="stag">ES6+</span><span class="stag">AJAX</span></div>
+        <div class="sk-hint">Tap to see details →</div>
+      </div>
+      <div class="sk-card" onclick="openSkill('design')">
+        <div class="sk-top"><div class="sk-nm"><span class="sk-ico">🎨</span>Graphic Designing</div><span class="sk-pct">70%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-w="70"></div></div>
+        <div class="sk-tags"><span class="stag">Canva</span><span class="stag">Posters</span><span class="stag">UI</span></div>
+        <div class="sk-hint">Tap to see details →</div>
+      </div>
+      <div class="sk-card" onclick="openSkill('cpp')">
+        <div class="sk-top"><div class="sk-nm"><span class="sk-ico">⚙️</span>C++</div><span class="sk-pct">70%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-w="70"></div></div>
+        <div class="sk-tags"><span class="stag">OOP</span><span class="stag">Algorithms</span><span class="stag">Logic</span></div>
+        <div class="sk-hint">Tap to see details →</div>
+      </div>
+      <div class="sk-card" onclick="openSkill('php')">
+        <div class="sk-top"><div class="sk-nm"><span class="sk-ico">🐘</span>PHP &amp; SQL</div><span class="sk-pct">65%</span></div>
+        <div class="sk-bar"><div class="sk-fill" data-w="65"></div></div>
+        <div class="sk-tags"><span class="stag">PHP 8</span><span class="stag">MySQL</span><span class="stag">CRUD</span></div>
+        <div class="sk-hint">Tap to see details →</div>
+      </div>
+    </div>
+    <!-- soft skills -->
+    <div class="sechd" style="margin-top:40px;margin-bottom:20px;"><span class="secn">Soft —</span><h3 class="sect" style="font-size:1.3rem;">Soft Skills</h3></div>
+    <div class="soft-grid">
+      <div class="soft-card"><div class="soft-ico">🗣️</div><div class="soft-nm">English Grammar</div><div class="soft-lv">Good Level</div></div>
+      <div class="soft-card"><div class="soft-ico">⏰</div><div class="soft-nm">Time Management</div><div class="soft-lv">Strong</div></div>
+      <div class="soft-card"><div class="soft-ico">📋</div><div class="soft-nm">Lesson Planning</div><div class="soft-lv">Experienced</div></div>
+      <div class="soft-card"><div class="soft-ico">🤝</div><div class="soft-nm">Adaptability</div><div class="soft-lv">Various Learning Styles</div></div>
+      <div class="soft-card"><div class="soft-ico">💡</div><div class="soft-nm">Creative Teaching</div><div class="soft-lv">Interactive Methods</div></div>
+      <div class="soft-card"><div class="soft-ico">🎯</div><div class="soft-nm">Student-Focused</div><div class="soft-lv">Committed to Success</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SUBJECTS PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-subjects">
+  <div class="pgw">
+    <div class="sechd"><span class="secn">03 —</span><h2 class="sect">Subjects I Can Teach</h2></div>
+    <p class="hint">👆 Click any subject to see what topics I cover and how I teach it.</p>
+    <div class="subj-grid">
+      <div class="subj-card" onclick="openSubject('webdev')">
+        <div class="subj-ico">🌐</div>
+        <div class="subj-ttl">Web Development</div>
+        <div class="subj-desc">Full web development from scratch — HTML structure, CSS design, and JavaScript interactivity. Practical, hands-on lessons with real projects.</div>
+        <div class="subj-tags"><span class="xtag">HTML</span><span class="xtag">CSS</span><span class="xtag">JavaScript</span></div>
+        <div class="subj-more">Click for full syllabus →</div>
+      </div>
+      <div class="subj-card" onclick="openSubject('prog')">
+        <div class="subj-ico">💻</div>
+        <div class="subj-ttl">Programming</div>
+        <div class="subj-desc">Teaching Python and C++ from beginner to intermediate level. Focus on problem-solving logic, OOP, and building real programs that students are proud of.</div>
+        <div class="subj-tags"><span class="xtag">Python</span><span class="xtag">C++</span><span class="xtag">OOP</span><span class="xtag">Logic</span></div>
+        <div class="subj-more">Click for full syllabus →</div>
+      </div>
+      <div class="subj-card" onclick="openSubject('ai')">
+        <div class="subj-ico">🤖</div>
+        <div class="subj-ttl">AI &amp; Prompt Engineering</div>
+        <div class="subj-desc">Modern AI tools, how to use ChatGPT, Claude, and other AI assistants effectively. Teaching students to write powerful prompts and use AI in real life and work.</div>
+        <div class="subj-tags"><span class="xtag">ChatGPT</span><span class="xtag">Claude</span><span class="xtag">Prompting</span><span class="xtag">AI Tools</span></div>
+        <div class="subj-more">Click for full syllabus →</div>
+      </div>
+      <div class="subj-card" onclick="openSubject('ms')">
+        <div class="subj-ico">📊</div>
+        <div class="subj-ttl">MS Office &amp; Basic Computer</div>
+        <div class="subj-desc">From typing and file management to Word, Excel, and PowerPoint — everything students need to be computer-confident for school, college, and jobs.</div>
+        <div class="subj-tags"><span class="xtag">MS Word</span><span class="xtag">Excel</span><span class="xtag">PowerPoint</span><span class="xtag">Basics</span></div>
+        <div class="subj-more">Click for full syllabus →</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     EXPERIENCE PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-experience">
+  <div class="pgw">
+    <div class="sechd"><span class="secn">04 —</span><h2 class="sect">Experience</h2></div>
+    <div class="exp-timeline">
+      <div class="exp-item">
+        <div class="exp-dot"><div class="edot"></div></div>
+        <div class="exp-body">
+          <div class="exp-head">
+            <div class="exp-role">Computer Teacher</div>
+            <span class="exp-badge">2024 – 2025 · 1.5 Years</span>
+          </div>
+          <div class="exp-place">📍 Dominant Academy, Larkana, Pakistan</div>
+          <div class="exp-list">
+            <div class="exp-li"><div class="eli-dot"></div><span>Taught basic computer skills, software applications, and introductory programming to students at all levels</span></div>
+            <div class="exp-li"><div class="eli-dot"></div><span>Created engaging, practical lesson plans that connected theory to real-world use</span></div>
+            <div class="exp-li"><div class="eli-dot"></div><span>Used interactive and creative teaching methods to keep every student motivated and learning</span></div>
+            <div class="exp-li"><div class="eli-dot"></div><span>Adapted teaching style to different learning speeds and backgrounds</span></div>
+            <div class="exp-li"><div class="eli-dot"></div><span>Committed to helping every student succeed — tracked progress and gave individual feedback</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- education -->
+    <div class="sechd" style="margin-bottom:24px;"><span class="secn">Education —</span><h3 class="sect" style="font-size:1.3rem;">Academic Background</h3></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-ico">🏫</div>
+        <div class="edu-deg">Matriculation (Secondary School)</div>
+        <div class="edu-inst">Government Pilot Higher Secondary School, Larkana</div>
+        <div class="edu-yr">2024 – 2025</div>
+        <div class="edu-status status-current">🟡 Currently Enrolled</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-ico">🎓</div>
+        <div class="edu-deg">Diploma in Information Technology</div>
+        <div class="edu-inst">Dotcom Computer Center, Larkana</div>
+        <div class="edu-yr">2022 – 2023</div>
+        <div class="edu-status status-done">✅ Completed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     AVAILABILITY PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-availability">
+  <div class="pgw">
+    <div class="sechd"><span class="secn">05 —</span><h2 class="sect">Availability Schedule</h2></div>
+    <div class="avail-grid">
+      <div>
+        <div class="avail-cards">
+          <div class="avail-row"><div><div class="avail-day">Monday</div><div class="avail-time">Morning &amp; Afternoon</div></div><div class="avail-dot ad-green"></div></div>
+          <div class="avail-row"><div><div class="avail-day">Tuesday</div><div class="avail-time">Morning &amp; Afternoon</div></div><div class="avail-dot ad-green"></div></div>
+          <div class="avail-row"><div><div class="avail-day">Wednesday</div><div class="avail-time">Morning &amp; Afternoon</div></div><div class="avail-dot ad-green"></div></div>
+          <div class="avail-row"><div><div class="avail-day">Thursday</div><div class="avail-time">Morning &amp; Afternoon</div></div><div class="avail-dot ad-green"></div></div>
+          <div class="avail-row"><div><div class="avail-day">Friday</div><div class="avail-time">Morning Only</div></div><div class="avail-dot ad-yellow"></div></div>
+          <div class="avail-row"><div><div class="avail-day">Saturday</div><div class="avail-time">Fully Flexible</div></div><div class="avail-dot ad-green"></div></div>
+          <div class="avail-row"><div><div class="avail-day">Sunday</div><div class="avail-time">On Request</div></div><div class="avail-dot ad-orange"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="avail-info">
+          <h3>Position Details</h3>
+          <div class="ainfo-row"><div class="ainfo-ico">💼</div><div><div class="ainfo-key">Position Type</div><div class="ainfo-val">Part-time or Full-time</div></div></div>
+          <div class="ainfo-row"><div class="ainfo-ico">🏫</div><div><div class="ainfo-key">Role</div><div class="ainfo-val">Computer Teacher / Web Developer</div></div></div>
+          <div class="ainfo-row"><div class="ainfo-ico">📍</div><div><div class="ainfo-key">Location</div><div class="ainfo-val">Larkana, Sindh (On-site or Remote)</div></div></div>
+          <div class="ainfo-row"><div class="ainfo-ico">⏱️</div><div><div class="ainfo-key">Notice Period</div><div class="ainfo-val">Available Immediately</div></div></div>
+          <div class="ainfo-row"><div class="ainfo-ico">🌐</div><div><div class="ainfo-key">Languages</div><div class="ainfo-val">English · Urdu</div></div></div>
+        </div>
+        <div class="hire-banner">
+          <h3>Ready to Hire? 🚀</h3>
+          <p>I am available immediately. Send a message and I will reply within the hour.</p>
+          <button class="wbtn" onclick="goPage('contact')">📩 Contact Me Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     CONTACT / HIRE ME PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="pgw">
+    <div class="sechd"><span class="secn">06 —</span><h2 class="sect">Hire Me</h2></div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">Looking for a passionate Computer Teacher or Web Developer in Larkana? I am immediately available for part-time or full-time roles. Reach out on WhatsApp — I reply fast! 🚀</p>
+        <div class="clinks">
+          <a class="clink" href="https://wa.me/923108358267" target="_blank">
+            <div class="cl-ico cl-g">📱</div>
+            <div><div class="cl-key">WhatsApp</div><div class="cl-val">+92 310 8358267</div></div>
+          </a>
+          <a class="clink" href="mailto:sangisaqibali7@gmail.com">
+            <div class="cl-ico cl-o">✉️</div>
+            <div><div class="cl-key">Email</div><div class="cl-val">sangisaqibali7@gmail.com</div></div>
+          </a>
+          <div class="clink">
+            <div class="cl-ico cl-k">📍</div>
+            <div><div class="cl-key">Address</div><div class="cl-val">House #55, People's Colony, Larkana</div></div>
+          </div>
+          <div class="clink">
+            <div class="cl-ico cl-b">💼</div>
+            <div><div class="cl-key">Position</div><div class="cl-val">Part-time or Full-time · Available Now</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cform">
+        <div class="cf-g"><label>Your Name / Academy Name</label><input type="text" id="cf-name" placeholder="e.g. Al-Noor Academy"/></div>
+        <div class="cf-g"><label>Your WhatsApp or Email</label><input type="text" id="cf-contact" placeholder="Phone or email"/></div>
+        <div class="cf-g">
+          <label>Hiring For</label>
+          <select id="cf-type">
+            <option value="" disabled selected>Select role…</option>
+            <option>Computer Teacher (Part-time)</option>
+            <option>Computer Teacher (Full-time)</option>
+            <option>Web Developer (Freelance)</option>
+            <option>Web Developer (Full-time)</option>
+            <option>Both Teacher &amp; Developer</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="cf-g"><label>Message / Details</label><textarea id="cf-msg" placeholder="Tell me about the position, timing, and any requirements…"></textarea></div>
+        <button class="cf-btn" onclick="sendMsg()">📱 Send via WhatsApp →</button>
+        <div class="form-ok" id="form-ok">✅ Opening WhatsApp with your message…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <div class="foot-inner">
+    <span class="foot-brand"><em>S</em>aqib Sangi</span>
+    <span class="foot-copy">© 2025 · Computer Teacher &amp; Web Developer · Larkana, Sindh</span>
+    <span class="foot-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</span>
+  </div>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ═══════════════════════════════════════
+     SKILL POPUP
+═══════════════════════════════════════ -->
+<div class="overlay" id="ov-skill" onclick="closeOv(event,'ov-skill')">
+  <div class="modal">
+    <button class="mc" onclick="closeOL('ov-skill')">✕</button>
+    <div class="mhd">
+      <div class="mttl" id="sk-ttl"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <span id="sk-lv" style="font-size:13px;color:var(--muted);font-weight:500;"></span>
+        <span id="sk-p2" style="font-size:13px;font-weight:700;color:var(--accent);"></span>
+      </div>
+      <div class="sk-bar-modal"><div class="sk-fill-modal" id="sk-b2"></div></div>
+    </div>
+    <div class="mbd">
+      <p class="mdesc" id="sk-desc"></p>
+      <div class="msub">What I Use It For</div>
+      <div class="flist" id="sk-feats"></div>
+      <div class="msub">Technologies / Tools</div>
+      <div class="sk-tags" id="sk-tgs" style="margin-bottom:16px;"></div>
+      <button class="mcta" onclick="goPage('contact');closeOL('ov-skill')">📩 Hire Me →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUBJECT POPUP -->
+<div class="overlay" id="ov-subj" onclick="closeOv(event,'ov-subj')">
+  <div class="modal">
+    <button class="mc" onclick="closeOL('ov-subj')">✕</button>
+    <div class="mhd">
+      <div class="mthumb" id="sj-thumb"></div>
+      <div class="mttl" id="sj-ttl"></div>
+    </div>
+    <div class="mbd">
+      <p class="mdesc" id="sj-desc"></p>
+      <div class="msub">Topics Covered</div>
+      <div class="flist" id="sj-feats"></div>
+      <div class="msub">Teaching Approach</div>
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:16px;" id="sj-approach"></p>
+      <button class="mcta" onclick="goPage('contact');closeOL('ov-subj')">📩 Enquire About This Subject →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+/* ── PAGE NAVIGATION ── */
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nbtn,.mnb').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo({top:0,behavior:'instant'});
+  if(id==='skills') setTimeout(animateBars,200);
+}
+
+/* ── HAMBURGER ── */
+const hbg=document.getElementById('hbg');
+const mob=document.getElementById('mob-nav');
+hbg.addEventListener('click',()=>{hbg.classList.toggle('open');mob.classList.toggle('open');});
+function closeMob(){hbg.classList.remove('open');mob.classList.remove('open');}
+
+/* ── SCROLL ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>10);
+  document.getElementById('btt').classList.toggle('show',scrollY>300);
+});
+
+/* ── SKILL BARS ── */
+function animateBars(){
+  document.querySelectorAll('.sk-fill').forEach(b=>{b.style.width=(b.dataset.w||0)+'%';});
+}
+
+/* ── OVERLAYS ── */
+function openOL(id){document.getElementById(id).classList.add('open');}
+function closeOL(id){document.getElementById(id).classList.remove('open');}
+function closeOv(e,id){if(e.target===document.getElementById(id))closeOL(id);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open'));});
+
+/* ── SKILL DATA ── */
+const skills={
+  html:{title:'🌐 HTML & CSS',pct:'95%',level:'Expert Level',
+    desc:'My strongest skill. I design and build fully responsive, professional web pages using the latest HTML5 and CSS3 standards. Every page I make looks great on any screen size.',
+    feats:['Responsive websites for businesses and schools','Landing pages and multi-page layouts','CSS animations and smooth transitions','Professional forms with validation','Teaching HTML & CSS from scratch to students'],
+    tags:['HTML5','CSS3','Flexbox','CSS Grid','Media Queries','Animations','Selectors']},
+  ai:{title:'🤖 AI Prompt Engineering',pct:'90%',level:'Advanced Level',
+    desc:'I am highly skilled in using and teaching AI tools. I can write powerful prompts to get the best results from ChatGPT, Claude, and other AI systems — and teach students how to do the same.',
+    feats:['Writing effective prompts for any task','Using AI for content, coding, and research','Teaching AI tools to students at all levels','Building AI-powered workflows','Staying updated with the latest AI developments'],
+    tags:['ChatGPT','Claude','Gemini','Prompt Design','AI Workflows','AI Tools']},
+  python:{title:'🐍 Python',pct:'80%',level:'Intermediate–Advanced',
+    desc:'I write Python scripts for automation, data logic, and building applications. I also teach Python to students from zero, focusing on practical programs they can actually use.',
+    feats:['Teaching Python from beginner to intermediate','Building quiz apps, calculators, and tools','OOP-based application development','Automation and scripting','File management and data processing'],
+    tags:['Python 3','OOP','Functions','Loops','File I/O','Automation','Lists']},
+  ms:{title:'📊 MS Office Suite',pct:'85%',level:'Advanced Level',
+    desc:'Proficient in the full Microsoft Office Suite. I teach MS Office as a subject and use it daily for lesson planning, reports, and student records.',
+    feats:['Word — documents, reports, letters, formatting','Excel — spreadsheets, formulas, charts, data tracking','PowerPoint — engaging presentations and slides','Teaching MS Office to complete beginners','Creating professional school and business documents'],
+    tags:['MS Word','MS Excel','MS PowerPoint','Formatting','Charts','Templates']},
+  js:{title:'⚡ JavaScript',pct:'75%',level:'Intermediate Level',
+    desc:'I use JavaScript to make websites interactive — from form validation and dropdowns to live content updates. I also teach basic JS to web development students.',
+    feats:['Making websites dynamic and interactive','Form validation and user feedback','DOM manipulation and live updates','Teaching JavaScript to web dev students','Building browser-based mini projects'],
+    tags:['ES6+','DOM','Events','JSON','AJAX','Fetch API','Functions']},
+  design:{title:'🎨 Graphic Designing',pct:'70%',level:'Intermediate Level',
+    desc:'I create posters, thumbnails, social media graphics, and basic UI designs. I use Canva and other tools to produce professional-looking visuals for teaching and clients.',
+    feats:['Social media posts and posters','Academy and school promotional material','Website UI mockups and layouts','Certificate and document design','Teaching basic design principles to students'],
+    tags:['Canva','UI Design','Posters','Social Media','Colors','Typography']},
+  cpp:{title:'⚙️ C++',pct:'70%',level:'Intermediate Level',
+    desc:'I write and teach C++ for programming fundamentals. It gives students a solid foundation in logic, algorithms, and how software actually works under the hood.',
+    feats:['Teaching C++ from scratch','Problem solving and algorithm design','OOP concepts in C++','Console application development','Academic programming projects for students'],
+    tags:['C++','OOP','Arrays','Pointers','Algorithms','Data Structures','Loops']},
+  php:{title:'🐘 PHP & SQL',pct:'65%',level:'Intermediate Level',
+    desc:'I build back-end web systems with PHP and MySQL — login systems, admin panels, and database-driven websites. Growing skill that I continue to develop through real projects.',
+    feats:['User login and registration systems','Admin dashboards for managing content','CRUD operations with MySQL','Invoice and order management tools','Database-connected school projects'],
+    tags:['PHP 8','MySQL','CRUD','PDO','Sessions','Forms','phpMyAdmin']},
+};
+
+function openSkill(id){
+  const s=skills[id];
+  document.getElementById('sk-ttl').textContent=s.title;
+  document.getElementById('sk-p2').textContent=s.pct;
+  document.getElementById('sk-lv').textContent=s.level;
+  document.getElementById('sk-b2').style.width=s.pct;
+  document.getElementById('sk-desc').textContent=s.desc;
+  document.getElementById('sk-feats').innerHTML=s.feats.map(f=>`<div class="fi"><div class="fdot"></div><span>${f}</span></div>`).join('');
+  document.getElementById('sk-tgs').innerHTML=s.tags.map(t=>`<span class="stag">${t}</span>`).join('');
+  openOL('ov-skill');
+}
+
+/* ── SUBJECT DATA ── */
+const subjects={
+  webdev:{title:'🌐 Web Development',thumb:'🌐',tc:'t-blue',
+    desc:'A complete, practical course in building websites from zero. Students start with basic HTML and end up building real, working websites they can show to anyone.',
+    feats:['HTML5 — page structure and semantic elements','CSS3 — styling, colors, fonts, layout, and responsive design','Flexbox and Grid for professional layouts','JavaScript basics — making pages interactive','Building and publishing a real personal website','Mini projects at the end of each module'],
+    approach:'I focus on practical output — every lesson ends with something students have actually built. I avoid heavy theory and make sure every student builds a working project they are proud of. Lessons are adapted to the student\'s pace.'},
+  prog:{title:'💻 Programming (Python & C++)',thumb:'💻',tc:'t-green',
+    desc:'Teaching programming from the ground up. Whether it is Python for AI and automation or C++ for computer science fundamentals — I make it understandable and fun.',
+    feats:['Variables, data types, and basic logic','Loops, conditions, and functions','OOP — classes and objects explained simply','Python: scripts, automation, file handling, mini apps','C++: arrays, pointers, algorithms, data structures','Final project: a complete working program from scratch'],
+    approach:'I use real-life examples to explain every concept. Students always write code themselves — no copy-paste. I check their logic, give feedback, and make sure they understand the why, not just the what.'},
+  ai:{title:'🤖 AI & Prompt Engineering',thumb:'🤖',tc:'t-gold',
+    desc:'A modern, highly relevant course on using AI tools effectively. Students learn how to use ChatGPT, Claude, and AI systems to supercharge their work, studies, and career.',
+    feats:['What is AI and how does it work (simply explained)','Introduction to ChatGPT, Claude, Gemini','Writing powerful prompts — the right way','Using AI for writing, coding, research, and creativity','Building an AI-powered workflow for daily tasks','Ethics and responsible AI use','Staying updated as AI evolves'],
+    approach:'I keep this course completely practical and example-driven. Students get to use AI tools during every lesson. I share real use cases from business, education, and everyday life so students see the real value immediately.'},
+  ms:{title:'📊 MS Office & Basic Computer',thumb:'📊',tc:'t-slate',
+    desc:'Everything a student needs to go from computer-nervous to computer-confident. From the basics of Windows to professional Word, Excel, and PowerPoint skills.',
+    feats:['Basic computer skills — keyboard, mouse, files, folders','Windows OS — navigation, settings, file management','MS Word — typing, formatting, tables, letters, reports','MS Excel — data entry, formulas (SUM, AVERAGE, IF), charts','MS PowerPoint — slides, animations, professional presentations','Internet safety and basic digital literacy','Practice exercises and real-world tasks every lesson'],
+    approach:'I use simple, step-by-step demonstrations with the student following along on their own screen. I make sure no one is left behind — if someone does not understand, we go again in a different way. Patience is my strength as a teacher.'},
+};
+
+function openSubject(id){
+  const s=subjects[id];
+  const th=document.getElementById('sj-thumb');
+  th.textContent=s.thumb; th.className='mthumb '+s.tc;
+  document.getElementById('sj-ttl').textContent=s.title;
+  document.getElementById('sj-desc').textContent=s.desc;
+  document.getElementById('sj-feats').innerHTML=s.feats.map(f=>`<div class="fi"><div class="fdot"></div><span>${f}</span></div>`).join('');
+  document.getElementById('sj-approach').textContent=s.approach;
+  openOL('ov-subj');
+}
+
+/* ── CONTACT FORM ── */
+function sendMsg(){
+  const name=document.getElementById('cf-name').value.trim();
+  const contact=document.getElementById('cf-contact').value.trim();
+  const type=document.getElementById('cf-type').value;
+  const msg=document.getElementById('cf-msg').value.trim();
+  if(!name||!contact||!type||!msg){alert('Please fill in all fields before sending.');return;}
+  const text=`Assalam o Alaikum Saqib Bhai! 👋\n\nOrganization / Name: *${name}*\nContact: ${contact}\nHiring For: *${type}*\n\nMessage:\n${msg}`;
+  document.getElementById('form-ok').style.display='block';
+  document.getElementById('cf-name').value='';
+  document.getElementById('cf-contact').value='';
+  document.getElementById('cf-type').value='';
+  document.getElementById('cf-msg').value='';
+  setTimeout(()=>window.open('https://wa.me/923108358267?text='+encodeURIComponent(text),'_blank'),500);
+}
+</script>
+</body>
+</html>
